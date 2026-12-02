@@ -1,85 +1,83 @@
 # YTDLP Downloader
 
-GUI ringan berbasis **Tauri** untuk **yt-dlp**. Bisa download video **membership** (lewat cookies), **bulk** (banyak URL, playlist, channel), memilih format dan kualitas, serta merekam **live/stream** (Kick, Twitch, dll.).
+Aplikasi desktop untuk download video pakai **yt-dlp**, tanpa perlu ngetik perintah di terminal. Bisa download video **membership**, download **banyak video sekaligus**, dan rekam **live stream** (YouTube, Kick, Twitch, dan lainnya).
 
-Jalan di **Windows, macOS, dan Linux**.
+Jalan di Windows, macOS, dan Linux.
 
 ## Fitur
 
-- Download video tunggal atau bulk (tempel banyak URL atau muat dari file `.txt`)
-- Cookies untuk konten membership: file `cookies.txt`, tempel isi cookies, atau ambil langsung dari browser
-- Pilihan format: preset (terbaik, MP4 maks 1080/720/480/360p, audio MP3/M4A/Opus) atau kode format custom, plus tombol **Lihat format (-F)**
-- Mode Situs / Live: tunggu live mulai, rekam dari awal, simpan sebagai MPEG-TS, impersonate browser (untuk situs berlindung Cloudflare seperti Kick), Referer dan User-Agent
-- Subtitle, thumbnail, metadata, `archive.txt` (lewati yang sudah diunduh), jeda antar video, argumen yt-dlp tambahan
-- Tombol Stop yang ikut mematikan ffmpeg, progress bar, dan log dengan saran otomatis untuk error umum
-- Tema gelap/terang mengikuti sistem
+- Download satu video, atau banyak sekaligus (playlist, channel, daftar URL, atau file `.txt`)
+- Video membership lewat cookies: dari file `cookies.txt`, tempel langsung, atau ambil dari browser
+- Pilih kualitas: terbaik, maksimal 1080p / 720p / 480p / 360p, atau audio saja (MP3, M4A, Opus). Bisa juga isi kode format sendiri
+- Rekam live stream, termasuk menunggu live dimulai
+- Subtitle, thumbnail, metadata, dan daftar `archive.txt` supaya video yang sudah pernah diunduh tidak diunduh lagi
+- Tombol Stop, progress bar, dan log. Kalau ada error umum, log langsung memberi saran
+- Tema gelap atau terang mengikuti sistem
 
-## Cara mendapatkan aplikasinya
+## Download aplikasinya
 
 Aplikasi dibuild otomatis oleh GitHub Actions untuk tiga OS sekaligus.
 
-1. Buka repo ini di GitHub, lalu tab **Actions**.
+1. Buka repo ini di GitHub, lalu klik tab **Actions**.
 2. Pilih **Build (Windows, macOS, Linux)**, klik **Run workflow**, dan tunggu sekitar 10-20 menit.
-3. Buka tab **Releases**. Hasilnya berupa draft, jadi klik release berstatus *Draft* untuk melihat **Assets**.
-4. Download file yang sesuai OS Anda:
+3. Buka tab **Releases**, lalu klik release yang berstatus *Draft*.
+4. Di bagian **Assets**, download file sesuai OS Anda:
 
 | OS | File |
 |---|---|
 | Windows | `.msi` atau `.exe` |
-| macOS | `.dmg` (Intel dan Apple Silicon) |
-| Linux | `.AppImage` (paling praktis), `.deb`, `.rpm` |
+| macOS | `.dmg` |
+| Linux | `.AppImage` (paling gampang), `.deb`, atau `.rpm` |
 
-Anda tidak perlu menginstal Python, Node, atau Rust untuk memakai hasilnya.
+Anda tidak perlu install Python, Node, atau Rust untuk memakainya.
 
-### Menjalankan di Linux (AppImage)
+### Menjalankan AppImage di Linux
 
 ```bash
 chmod +x YTDLP.Downloader_*.AppImage
 ./YTDLP.Downloader_*.AppImage
 ```
 
-Di Arch Linux, bila AppImage tidak mau jalan: `sudo pacman -S fuse2 webkit2gtk-4.1`.
+AppImage tidak perlu diinstal, tapi juga tidak otomatis muncul di menu aplikasi. Kalau ingin muncul di menu, buat file `.desktop` di `~/.local/share/applications/`.
 
-### Peringatan keamanan
+Di Arch Linux, kalau AppImage tidak mau jalan: `sudo pacman -S fuse2 webkit2gtk-4.1`.
 
-Installer tidak ditandatangani, jadi sistem akan memperingatkan:
-- **Windows (SmartScreen)**: klik *More info* lalu *Run anyway*.
-- **macOS (Gatekeeper)**: klik kanan aplikasinya lalu *Open*.
+### Muncul peringatan saat install?
 
-## Cara memakai
+Installer belum ditandatangani, jadi Windows dan macOS akan memberi peringatan. Itu normal.
+- **Windows:** klik *More info*, lalu *Run anyway*.
+- **macOS:** klik kanan aplikasinya, lalu pilih *Open*.
 
-1. **Siapkan tools.** Lihat tiga chip di kanan atas (yt-dlp, ffmpeg, deno). Bila ada yang merah, klik **Install / Update tools**. Tools diunduh otomatis ke folder data aplikasi dan tidak mengubah sistem Anda. Deno diperlukan untuk YouTube.
-2. **Isi cookies** (khusus konten membership atau login) di tab **Cookies (Membership)**.
-3. **Download.** Di tab **Download**, tempel URL (satu per baris), pilih format dan folder simpan, lalu klik **Mulai Download**.
+## Cara pakai
 
-Untuk menguji tanpa mengunduh banyak, tempel satu URL lalu klik **Lihat format (-F)**. Bila daftar format muncul, cookies dan koneksi sudah beres.
+1. **Siapkan tools.** Di pojok kanan atas ada tiga label: yt-dlp, ffmpeg, dan deno. Kalau ada yang merah, klik **Install / Update tools**. Tools akan diunduh ke folder data aplikasi dan tidak mengubah sistem Anda. Deno dibutuhkan untuk YouTube.
+2. **Isi cookies** di tab **Cookies (Membership)**, kalau videonya khusus member atau butuh login.
+3. **Download.** Di tab **Download**, tempel URL (satu per baris), pilih kualitas dan folder simpan, lalu klik **Mulai Download**.
 
-### Cookies YouTube membership
+Mau coba dulu tanpa download banyak? Tempel satu URL lalu klik **Lihat format (-F)**. Kalau daftar format muncul, berarti cookies dan koneksinya sudah beres.
 
-Cookies yang diekspor dari sesi browser yang masih aktif akan dirotasi YouTube dan cepat kedaluwarsa. Cara yang benar:
+### Cara ekspor cookies YouTube
 
-1. Buka jendela **Incognito/Private**, lalu login ke akun yang berstatus member.
+Kalau cookies diekspor dari browser yang masih terbuka, YouTube akan mengganti cookies itu dan cepat tidak berlaku lagi. Supaya awet:
+
+1. Buka jendela **Incognito** (atau Private), lalu login ke akun yang jadi member.
 2. Di tab baru pada jendela itu, buka `https://www.youtube.com/robots.txt`.
-3. Ekspor cookies dari tab tersebut dengan ekstensi **Get cookies.txt LOCALLY** (Chrome/Edge) atau **cookies.txt** oleh Lennon Hill (Firefox). Pilih format **Netscape**, bukan JSON.
-4. **Langsung tutup** jendela Incognito itu, lalu pilih file hasil ekspor di aplikasi.
+3. Ekspor cookies dari tab tersebut pakai ekstensi **Get cookies.txt LOCALLY** (Chrome/Edge) atau **cookies.txt** buatan Lennon Hill (Firefox). Pilih format **Netscape**, bukan JSON.
+4. **Langsung tutup** jendela Incognito-nya, lalu pilih file hasil ekspor di aplikasi.
 
-Baris pertama file yang benar adalah `# Netscape HTTP Cookie File`.
+File yang benar diawali baris `# Netscape HTTP Cookie File`.
 
-Alternatif: mode **Ambil langsung dari browser**. Tutup browsernya dulu. Firefox biasanya paling lancar di Linux.
+Cara lain: pilih **Ambil langsung dari browser**. Tutup dulu browsernya sebelum download. Firefox biasanya paling lancar di Linux.
 
-### Kick dan situs berlindung Cloudflare
+### Download dari Kick
 
-Aktifkan **Impersonate browser → chrome** di tab **Situs / Live**. Untuk konten subscriber-only, isi juga cookies.
+Buka tab **Situs / Live**, lalu set **Impersonate browser** ke `chrome`. Untuk konten khusus subscriber, isi juga cookies.
 
-## Mengubah kode dan build sendiri
+## Build sendiri
 
-### Lewat GitHub Actions
+Kalau Anda mengubah kode, bisa build lewat GitHub Actions seperti di atas. Pastikan folder tersembunyi `.github` ikut ter-upload. Kalau build gagal dengan pesan `Resource not accessible by integration`, buka **Settings → Actions → General → Workflow permissions**, lalu pilih **Read and write permissions**.
 
-Upload kode ke repo, lalu jalankan workflow seperti di atas. Pastikan folder tersembunyi `.github` ikut ter-upload. Kalau build gagal dengan pesan `Resource not accessible by integration`, buka **Settings → Actions → General → Workflow permissions** dan pilih **Read and write permissions**.
-
-### Lokal
-
-Arch Linux:
+Build di komputer sendiri, contoh untuk Arch Linux:
 
 ```bash
 sudo pacman -S --needed webkit2gtk-4.1 base-devel curl wget file openssl \
@@ -87,40 +85,39 @@ sudo pacman -S --needed webkit2gtk-4.1 base-devel curl wget file openssl \
 rustup default stable
 
 npm install
-npx tauri icon app-icon.png          # wajib sekali, membuat folder src-tauri/icons
-npm run tauri dev                    # mode pengembangan
-npm run tauri build -- --no-bundle   # binary saja
+npx tauri icon app-icon.png          # cukup sekali, untuk membuat folder icons
+npm run tauri dev                    # mode coba
+npm run tauri build -- --no-bundle   # hasilnya berupa satu binary
 ./src-tauri/target/release/ytdlp-downloader
 ```
 
-Windows butuh Rust, Node, dan Microsoft C++ Build Tools. macOS butuh Rust, Node, dan Xcode Command Line Tools. Build penuh dengan installer: `npm run tauri build`.
+Di Windows, siapkan Rust, Node, dan Microsoft C++ Build Tools. Di macOS, siapkan Rust, Node, dan Xcode Command Line Tools. Untuk membuat installer, jalankan `npm run tauri build`.
 
-## Troubleshooting
+## Masalah umum
 
 | Masalah | Solusi |
 |---|---|
-| Jendela putih/blank di Linux (NVIDIA/Wayland) | Jalankan dengan `WEBKIT_DISABLE_DMABUF_RENDERER=1` di depan perintah |
-| `Cookies are no longer valid` | Cookies dirotasi YouTube. Ekspor ulang dengan cara Incognito di atas |
-| `does not look like a Netscape format cookies file` | Format ekspor salah (JSON/ekstensi lain). Pakai ekstensi yang disebut di atas |
-| `Join this channel to get access to members-only content` | Cookies bukan dari akun yang berstatus member di channel tersebut |
-| Error 403 | Aktifkan Impersonate browser dan/atau isi cookies |
-| ffmpeg gagal terpasang | Pasang manual: `sudo pacman -S ffmpeg` / `brew install ffmpeg` / `winget install ffmpeg` |
-| macOS Apple Silicon: ffmpeg tidak jalan | Auto-install memakai build x86_64 yang butuh Rosetta. Lebih baik `brew install ffmpeg` |
-| Video tunggal gagal menyimpan ke `/` | Sudah diperbaiki di versi ini (template folder playlist) |
-
-## Struktur project
-
-```
-src/                       Frontend (HTML/CSS/JS, tanpa bundler)
-src-tauri/src/lib.rs       Backend Rust: jalankan yt-dlp, stream log, stop, install tools
-src-tauri/tauri.conf.json  Konfigurasi aplikasi
-src-tauri/capabilities/    Izin Tauri
-.github/workflows/         Build otomatis 3 OS
-app-icon.png               Sumber ikon (diproses oleh `tauri icon`)
-```
+| Jendela putih/kosong di Linux (NVIDIA atau Wayland) | Jalankan dengan `WEBKIT_DISABLE_DMABUF_RENDERER=1` di depan perintah |
+| `No module named 'encodings'` saat memakai AppImage | Terjadi di versi lama. Download AppImage terbaru, atau klik **Install / Update tools** |
+| `Cookies are no longer valid` | Cookies sudah diganti YouTube. Ekspor ulang dengan cara Incognito di atas |
+| `does not look like a Netscape format cookies file` | Format ekspor salah (JSON atau ekstensi lain). Pakai ekstensi yang disebut di atas |
+| `Join this channel to get access to members-only content` | Cookies bukan dari akun yang jadi member di channel itu |
+| Error 403 | Aktifkan Impersonate browser, dan/atau isi cookies |
+| ffmpeg gagal terpasang | Pasang manual: `sudo pacman -S ffmpeg`, `brew install ffmpeg`, atau `winget install ffmpeg` |
+| ffmpeg tidak jalan di Mac Apple Silicon | Versi otomatisnya butuh Rosetta. Lebih baik pakai `brew install ffmpeg` |
 
 ## Catatan
 
-- Pengaturan tersimpan otomatis. Isi cookies yang ditempel tidak disimpan, dan file sementara dihapus setelah proses selesai.
-- Cookies setara dengan akses akun Anda. Jangan dibagikan ke siapa pun.
-- Gunakan hanya untuk konten yang akun Anda berhak akses dan untuk keperluan pribadi. Konten yang diproteksi DRM tidak bisa diunduh oleh yt-dlp.
+- Pengaturan tersimpan otomatis. Isi cookies yang Anda tempel tidak disimpan, dan file sementaranya dihapus setelah selesai.
+- Cookies sama dengan akses ke akun Anda. Jangan dibagikan ke siapa pun.
+- Pakai hanya untuk konten yang memang boleh diakses akun Anda, dan untuk keperluan pribadi. Video yang dilindungi DRM (Netflix, Disney+, dan sejenisnya) tidak bisa diunduh.
+
+## Isi project
+
+```
+src/                       Tampilan (HTML, CSS, JS)
+src-tauri/src/lib.rs       Bagian Rust: menjalankan yt-dlp, menampilkan log, tombol Stop, install tools
+src-tauri/tauri.conf.json  Pengaturan aplikasi
+.github/workflows/         Build otomatis untuk 3 OS
+app-icon.png               Sumber ikon
+```
