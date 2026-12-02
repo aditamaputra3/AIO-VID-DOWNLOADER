@@ -64,6 +64,14 @@ fn all_dirs(app: &AppHandle) -> Vec<PathBuf> {
         dirs.extend(std::env::split_paths(&p));
     }
     dirs.extend(extra_dirs());
+    // Buang folder milik AppImage (mis. /tmp/.mount_xxx/usr/bin) agar proses anak
+    // tidak memakai program/library bawaan AppImage.
+    if let Some(appdir) = std::env::var_os("APPDIR") {
+        let appdir = PathBuf::from(appdir);
+        if !appdir.as_os_str().is_empty() {
+            dirs.retain(|d| !d.starts_with(&appdir));
+        }
+    }
     dirs
 }
 
@@ -91,9 +99,24 @@ fn std_cmd(app: &AppHandle, bin: &Path, args: &[String]) -> std::process::Comman
     // mengganggu binary yt-dlp/ffmpeg yang dijalankan sebagai proses anak.
     #[cfg(target_os = "linux")]
     {
-        if std::env::var_os("APPIMAGE").is_some() {
-            c.env_remove("LD_LIBRARY_PATH");
-            c.env_remove("LD_PRELOAD");
+        let from_appimage = std::env::var_os("APPIMAGE").is_some()
+            || std::env::var_os("APPDIR").is_some()
+            || std::env::var("PYTHONHOME")
+                .map(|v| v.contains("/.mount_"))
+                .unwrap_or(false);
+        if from_appimage {
+            // PYTHONHOME/PYTHONPATH milik AppImage merusak Python sistem
+            // (error "No module named 'encodings'") pada yt-dlp dari pacman/pip.
+            for k in [
+                "LD_LIBRARY_PATH",
+                "LD_PRELOAD",
+                "PYTHONHOME",
+                "PYTHONPATH",
+                "PERLLIB",
+                "PERL5LIB",
+            ] {
+                c.env_remove(k);
+            }
         }
     }
     // Grup proses sendiri, supaya Stop bisa mematikan yt-dlp + ffmpeg anaknya.
