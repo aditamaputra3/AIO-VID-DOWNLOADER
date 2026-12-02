@@ -33,7 +33,12 @@ chmod +x YTDLP.Downloader_*.AppImage
 ./YTDLP.Downloader_*.AppImage
 ```
 
-AppImage tidak perlu dipasang, tetapi juga tidak otomatis muncul di menu aplikasi. Agar muncul, buat file `.desktop` di `~/.local/share/applications/`.
+AppImage tidak perlu dipasang. Saat pertama kali dibuka, aplikasi otomatis menambahkan dirinya ke menu aplikasi (tanpa hak root), jadi berikutnya bisa dibuka dari menu seperti aplikasi biasa. Kalau belum muncul, keluar lalu masuk lagi ke sesi desktop Anda.
+
+Beberapa hal yang perlu diketahui:
+- Letakkan file AppImage di folder tetap, misalnya `~/Applications/`. Menu mengarah ke lokasi file saat dibuka.
+- Kalau file dipindah, buka sekali dari lokasi barunya. Entri menu diperbarui otomatis.
+- Untuk menghapus dari menu, hapus `~/.local/share/applications/ytdlp-downloader.desktop`. Entri tidak akan dibuat ulang.
 
 Di Arch Linux, bila AppImage tidak mau berjalan: `sudo pacman -S fuse2 webkit2gtk-4.1`.
 

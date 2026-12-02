@@ -628,11 +628,74 @@ fn open_url(url: String) -> Result<(), String> {
 }
 
 // ---------------------------------------------------------------------------
+// Integrasi AppImage: daftarkan diri ke menu aplikasi (tanpa hak root)
+// ---------------------------------------------------------------------------
+
+#[cfg(target_os = "linux")]
+fn integrate_appimage(app: &AppHandle) {
+    // APPIMAGE berisi path file .AppImage yang sedang dijalankan
+    let appimage = match std::env::var_os("APPIMAGE") {
+        Some(p) if !p.is_empty() => PathBuf::from(p),
+        _ => return,
+    };
+    let data = match app.path().data_dir() {
+        Ok(d) => d,
+        Err(_) => return,
+    };
+    let marker = match app.path().app_data_dir() {
+        Ok(d) => d.join(".launcher-integrated"),
+        Err(_) => return,
+    };
+    let apps_dir = data.join("applications");
+    let icon_dir = data.join("icons").join("hicolor").join("128x128").join("apps");
+    let desktop_path = apps_dir.join("ytdlp-downloader.desktop");
+    let icon_path = icon_dir.join("ytdlp-downloader.png");
+
+    // Kalau pengguna pernah menghapus entri ini sendiri, jangan dibuat lagi.
+    if !desktop_path.is_file() && marker.is_file() {
+        return;
+    }
+    if std::fs::create_dir_all(&apps_dir).is_err() || std::fs::create_dir_all(&icon_dir).is_err() {
+        return;
+    }
+    let _ = std::fs::write(&icon_path, include_bytes!("../icons/128x128.png"));
+
+    let exec = appimage
+        .to_string_lossy()
+        .replace('\\', "\\\\")
+        .replace('"', "\\\"");
+    let content = format!(
+        "[Desktop Entry]\nType=Application\nName=YTDLP Downloader\nComment=GUI untuk yt-dlp\nExec=\"{}\"\nIcon={}\nTerminal=false\nCategories=Network;AudioVideo;\n",
+        exec,
+        icon_path.display()
+    );
+
+    // Tulis hanya bila belum ada atau isinya berbeda (mis. file AppImage dipindah).
+    let same = std::fs::read_to_string(&desktop_path)
+        .map(|old| old == content)
+        .unwrap_or(false);
+    if !same {
+        let _ = std::fs::write(&desktop_path, content);
+    }
+    if let Some(parent) = marker.parent() {
+        let _ = std::fs::create_dir_all(parent);
+    }
+    let _ = std::fs::write(&marker, "1");
+}
+
+// ---------------------------------------------------------------------------
 
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .manage(JobState::default())
+        .setup(|app| {
+            #[cfg(target_os = "linux")]
+            integrate_appimage(app.handle());
+            #[cfg(not(target_os = "linux"))]
+            let _ = app;
+            Ok(())
+        })
         .invoke_handler(tauri::generate_handler![
             check_tools,
             install_tool,
