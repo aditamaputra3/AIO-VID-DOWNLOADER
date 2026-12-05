@@ -56,7 +56,7 @@ body {
 .brand p { margin: 0; font-size: 12px; color: var(--muted); }
 .logo {
   width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center;
-  background: linear-gradient(135deg, #5b6cff, #8a5bff); color: #fff; font-size: 18px;
+  background: linear-gradient(135deg, #4a5af0, #8c50f5); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .5px;
 }
 .tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
