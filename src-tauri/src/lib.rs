@@ -320,7 +320,7 @@ fn emit_progress(app: &AppHandle, tool: &str, pct: f64, msg: &str) {
 async fn download_to(app: &AppHandle, tool: &str, url: &str, dest: &Path) -> Result<(), String> {
     emit_progress(app, tool, 0.0, "Menghubungi server…");
     let client = reqwest::Client::builder()
-        .user_agent("ytdlp-downloader")
+        .user_agent("aio-vid-downloader")
         .build()
         .map_err(e2s)?;
     let resp = client
@@ -648,8 +648,8 @@ fn integrate_appimage(app: &AppHandle) {
     };
     let apps_dir = data.join("applications");
     let icon_dir = data.join("icons").join("hicolor").join("128x128").join("apps");
-    let desktop_path = apps_dir.join("ytdlp-downloader.desktop");
-    let icon_path = icon_dir.join("ytdlp-downloader.png");
+    let desktop_path = apps_dir.join("aio-vid-downloader.desktop");
+    let icon_path = icon_dir.join("aio-vid-downloader.png");
 
     // Kalau pengguna pernah menghapus entri ini sendiri, jangan dibuat lagi.
     if !desktop_path.is_file() && marker.is_file() {
@@ -665,7 +665,7 @@ fn integrate_appimage(app: &AppHandle) {
         .replace('\\', "\\\\")
         .replace('"', "\\\"");
     let content = format!(
-        "[Desktop Entry]\nType=Application\nName=YTDLP Downloader\nComment=GUI untuk yt-dlp\nExec=\"{}\"\nIcon={}\nTerminal=false\nCategories=Network;AudioVideo;\n",
+        "[Desktop Entry]\nType=Application\nName=AIO Vid Downloader\nComment=GUI untuk yt-dlp\nExec=\"{}\"\nIcon={}\nTerminal=false\nCategories=Network;AudioVideo;\n",
         exec,
         icon_path.display()
     );

@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "YTDLP Downloader",
+  "productName": "AIO Vid Downloader",
   "version": "1.0.0",
-  "identifier": "com.ytdlp.downloader",
+  "identifier": "com.aiovid.downloader",
   "build": {
     "frontendDist": "../src"
   },
@@ -11,7 +11,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "YTDLP Downloader",
+        "title": "AIO Vid Downloader",
         "width": 1020,
         "height": 800,
         "minWidth": 860,

@@ -2,5 +2,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-    ytdlp_downloader_lib::run()
+    aio_vid_downloader_lib::run()
 }

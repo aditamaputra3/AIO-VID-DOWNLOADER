@@ -1,6 +1,6 @@
-# AIO-VID-DOWNLOADER
+# AIO Vid Downloader
 
-Aplikasi desktop untuk mengunduh video memakai **yt-dlp**, tanpa perlu mengetik perintah di terminal. Bisa mengunduh video khusus member, banyak video sekaligus, dan merekam siaran langsung (YouTube, Kick, Twitch, dan situs lain).
+Aplikasi desktop untuk mengunduh video memakai **yt-dlp** sebagai mesinnya, tanpa perlu mengetik perintah di terminal. Bisa mengunduh video khusus member, banyak video sekaligus, dan merekam siaran langsung (YouTube, Kick, Twitch, dan situs lain).
 
 Berjalan di Windows, macOS, dan Linux.
 
@@ -29,8 +29,8 @@ Anda tidak perlu memasang Python, Node, atau Rust untuk memakainya.
 ### Menjalankan AppImage di Linux
 
 ```bash
-chmod +x YTDLP.Downloader_*.AppImage
-./YTDLP.Downloader_*.AppImage
+chmod +x *.AppImage
+./*.AppImage
 ```
 
 AppImage tidak perlu dipasang. Saat pertama kali dibuka, aplikasi otomatis menambahkan dirinya ke menu aplikasi (tanpa hak root), jadi berikutnya bisa dibuka dari menu seperti aplikasi biasa. Kalau belum muncul, keluar lalu masuk lagi ke sesi desktop Anda.
@@ -38,7 +38,7 @@ AppImage tidak perlu dipasang. Saat pertama kali dibuka, aplikasi otomatis menam
 Beberapa hal yang perlu diketahui:
 - Letakkan file AppImage di folder tetap, misalnya `~/Applications/`. Menu mengarah ke lokasi file saat dibuka.
 - Kalau file dipindah, buka sekali dari lokasi barunya. Entri menu diperbarui otomatis.
-- Untuk menghapus dari menu, hapus `~/.local/share/applications/ytdlp-downloader.desktop`. Entri tidak akan dibuat ulang.
+- Untuk menghapus dari menu, hapus `~/.local/share/applications/aio-vid-downloader.desktop`. Entri tidak akan dibuat ulang.
 
 Di Arch Linux, bila AppImage tidak mau berjalan: `sudo pacman -S fuse2 webkit2gtk-4.1`.
 
@@ -87,7 +87,7 @@ npm install
 npx tauri icon app-icon.png          # cukup sekali, untuk membuat folder icons
 npm run tauri dev                    # mode percobaan
 npm run tauri build -- --no-bundle   # hasilnya satu file program
-./src-tauri/target/release/ytdlp-downloader
+./src-tauri/target/release/aio-vid-downloader
 ```
 
 Di Windows, siapkan Rust, Node, dan Microsoft C++ Build Tools. Di macOS, siapkan Rust, Node, dan Xcode Command Line Tools. Untuk membuat installer, jalankan `npm run tauri build`.
@@ -107,6 +107,7 @@ Di Windows, siapkan Rust, Node, dan Microsoft C++ Build Tools. Di macOS, siapkan
 
 ## Catatan
 
+- Proyek ini tidak berafiliasi dengan yt-dlp, Google/YouTube, Kick, atau situs lain yang disebut di sini.
 - Pengaturan tersimpan otomatis. Isi cookies yang Anda tempel tidak disimpan, dan file sementaranya dihapus setelah selesai.
 - Cookies setara dengan akses ke akun Anda. Jangan dibagikan kepada siapa pun.
 - Gunakan hanya untuk konten yang memang boleh diakses oleh akun Anda, dan untuk keperluan pribadi. Video yang dilindungi DRM (Netflix, Disney+, dan sejenisnya) tidak bisa diunduh.
