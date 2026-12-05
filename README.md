@@ -48,11 +48,11 @@ On Arch, if the AppImage won't start: `sudo pacman -S fuse2 webkit2gtk-4.1`.
 The installers aren't code-signed, so Windows and macOS will warn you. That's expected.
 
 - **Windows:** click *More info*, then *Run anyway*.
-- **macOS:** right-click the app and choose *Open*.
+- **macOS:** open the app once and dismiss the warning, then go to *System Settings → Privacy & Security*, scroll to the Security section, and click *Open Anyway*. Or run `xattr -cr "/Applications/AIO Vid Downloader.app"` in Terminal and open it normally. (Right-click → Open only works on macOS Sonoma and older.)
 
 ## Usage
 
-1. **Set up the tools.** The top right shows three labels: yt-dlp, ffmpeg, and deno. If any are red, click **Install / Update tools**. They're downloaded into the app's own data folder and don't touch your system. YouTube needs deno.
+1. **Set up the tools.** The top right shows three labels: yt-dlp, ffmpeg, and deno. If any are red, click **Install / Update tools**. They're downloaded into the app's own data folder and don't touch your system. YouTube needs deno. (On macOS, ffmpeg comes from Homebrew: `brew install ffmpeg`.)
 2. **Add cookies** in the **Cookies (Membership)** tab if the video is members-only or needs a login.
 3. **Download.** In the **Download** tab, paste your URLs (one per line), pick a quality and a save folder, then hit **Mulai Download**.
 
@@ -104,7 +104,7 @@ On Windows you'll need Rust, Node, and the Microsoft C++ Build Tools. On macOS, 
 | `Join this channel to get access to members-only content` | The cookies aren't from an account that's a member of that channel |
 | 403 errors | Turn on Impersonate browser and/or add cookies |
 | ffmpeg won't install | Install it yourself: `sudo pacman -S ffmpeg`, `brew install ffmpeg`, or `winget install ffmpeg` |
-| ffmpeg doesn't run on Apple Silicon | The bundled download needs Rosetta. `brew install ffmpeg` is better |
+| ffmpeg is missing on macOS | It isn't downloaded automatically on macOS. Run `brew install ffmpeg` (get Homebrew at https://brew.sh), then reopen the app |
 
 ## Notes
 

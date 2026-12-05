@@ -458,11 +458,12 @@ fn ffmpeg_sources() -> Result<Vec<(&'static str, Kind)>, String> {
             "https://github.com/yt-dlp/FFmpeg-Builds/releases/latest/download/ffmpeg-master-latest-linuxarm64-gpl.tar.xz",
             Kind::TarXz,
         )]),
-        // Build statis macOS (x86_64; di Apple Silicon butuh Rosetta). Alternatif: brew install ffmpeg
-        ("macos", _) => Ok(vec![
-            ("https://evermeet.cx/ffmpeg/getrelease/zip", Kind::Zip),
-            ("https://evermeet.cx/ffmpeg/getrelease/ffprobe/zip", Kind::Zip),
-        ]),
+        // macOS: tidak ada sumber unduhan statis yang bisa diandalkan. Pakai Homebrew
+        // (aplikasi otomatis mencari di /opt/homebrew/bin dan /usr/local/bin).
+        ("macos", _) => Err(
+            "Di macOS ffmpeg tidak diunduh otomatis. Pasang lewat Homebrew: brew install ffmpeg (https://brew.sh), lalu buka ulang aplikasi."
+                .to_string(),
+        ),
         (os, arch) => Err(format!("Platform {os}/{arch} belum didukung untuk auto-install ffmpeg")),
     }
 }
