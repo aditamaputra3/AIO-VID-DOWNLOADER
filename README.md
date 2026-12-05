@@ -1,4 +1,4 @@
-# YTDLP Downloader
+# AIO-VID-DOWNLOADER
 
 Aplikasi desktop untuk mengunduh video memakai **yt-dlp**, tanpa perlu mengetik perintah di terminal. Bisa mengunduh video khusus member, banyak video sekaligus, dan merekam siaran langsung (YouTube, Kick, Twitch, dan situs lain).
 
